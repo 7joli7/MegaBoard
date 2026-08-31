@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meme Soundboard</title>
+  <style>
+    :root {
+      --bg-color: #121212;
+      --card-bg: #1e1e1e;
+      --text-color: #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 30px;
+      overflow: hidden;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Dark overlay over background images to keep buttons readable */
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 1;
+    }
+
+    .section-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Assign background image files based on section ID */
+    #section-BBMO { background-image: url('BBMO_img.jpg'); }
+    #section-DO { background-image: url('DO_img.jpg'); }
+    #section-FAST { background-image: url('FAST_img.jpg'); }
+    #section-FYB { background-image: url('FYB_img.jpg'); }
+    #section-MHR { background-image: url('MHR_img.jpg'); }
+    #section-Smile { background-image: url('Smile_img.jpg'); }
+
+    .section h2 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 8px;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .sound-btn {
+      border: none;
+      border-radius: 6px;
+      padding: 12px 15px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+      word-wrap: break-word;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .sound-btn:hover {
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+    }
+
+    .sound-btn:active {
+      transform: translateY(1px);
+      filter: brightness(0.9);
+    }
+
+    /* Distinct Color Schemes per Section */
+    #section-BBMO .sound-btn { background-color: #e63946; }
+    #section-DO .sound-btn { background-color: #3a86ef; }
+    #section-FAST .sound-btn { background-color: #ff0054; }
+    #section-FYB .sound-btn { background-color: #fb8500; }
+    #section-MHR .sound-btn { background-color: #8338ec; }
+    #section-Smile .sound-btn { background-color: #2a9d8f; }
+  </style>
+</head>
+<body>
+
+  <h1>Soundboard</h1>
+
+  <div class="section" id="section-BBMO">
+    <div class="section-content">
+      <h2>BBMO</h2>
+      <div class="button-grid">
+        <button class="sound-btn" onclick="playSound('BBMO_Bedford')">Bedford</button>
+        <button class="sound-btn" onclick="playSound('BBMO_cock')">Cock</button>
+        <button class="sound-btn" onclick="playSound('BBMO_dont_think_so')">Don't Think So</button>
+        <button class="sound-btn" onclick="playSound('BBMO_Fans')">Fans</button>
+        <button class="sound-btn" onclick="playSound('BBMO_Fences')">Fences</button>
+        <button class="sound-btn" onclick="playSound('BBMO_Have_that')">Have That</button>
+        <button class="sound-btn" onclick="playSound('BBMO_Hosein')">Hosein</button>
+        <button class="sound-btn" onclick="playSound('BBMO_In_the_hole')">In The Hole</button>
+        <button class="sound-btn" onclick="playSound('BBMO_Many_talent')">Many Talent</button>
+        <button class="sound-btn" onclick="playSound('BBMO_Sheds')">Sheds</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="section-DO">
+    <div class="section-content">
+      <h2>DO</h2>
+      <div class="button-grid">
+        <button class="sound-btn" onclick="playSound('DO_Beg_me')">Beg Me</button>
+        <button class="sound-btn" onclick="playSound('DO_Fuck_you')">Fuck You</button>
+        <button class="sound-btn" onclick="playSound('DO_Illiiiiiiiillll')">Illiiiiiiiillll</button>
+        <button class="sound-btn" onclick="playSound('DO_Please2')">Please 2</button>
+        <button class="sound-btn" onclick="playSound('DO_PLEEESE')">PLEEESE</button>
+        <button class="sound-btn" onclick="playSound('DO_The_video')">The Video</button>
+        <button class="sound-btn" onclick="playSound('DO_Very_much')">Very Much</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="section-FAST">
+    <div class="section-content">
+      <h2>FAST</h2>
+      <div class="button-grid">
+        <button class="sound-btn" onclick="playSound('FAST_Cant_see_me')">Can't See Me</button>
+        <button class="sound-btn" onclick="playSound('FAST_Crash_how_you_coming_fast')">Crash How You Coming Fast</button>
+        <button class="sound-btn" onclick="playSound('FAST_Dont_go_anywhere')">Don't Go Anywhere</button>
+        <button class="sound-btn" onclick="playSound('FAST_Dont_go_anywhere2')">Don't Go Anywhere 2</button>
+        <button class="sound-btn" onclick="playSound('FAST_Dont_go_anywhere3')">Don't Go Anywhere 3</button>
+        <button class="sound-btn" onclick="playSound('FAST_Dont_go_anywhere4')">Don't Go Anywhere 4</button>
+        <button class="sound-btn" onclick="playSound('FAST_Fuck_you')">Fuck You</button>
+        <button class="sound-btn" onclick="playSound('FAST_I_crashed')">I Crashed</button>
+        <button class="sound-btn" onclick="playSound('FAST_Is_it_bleeding')">Is It Bleeding</button>
+        <button class="sound-btn" onclick="playSound('FAST_Sorry')">Sorry</button>
+        <button class="sound-btn" onclick="playSound('FAST_Why_you_F_coming_fast')">Why You F Coming Fast</button>
+        <button class="sound-btn" onclick="playSound('FAST_WTF_are_you_doing')">WTF Are You Doing</button>
+        <button class="sound-btn" onclick="playSound('FAST_WYM_i_just_hit_my_head')">WYM I Just Hit My Head</button>
+        <button class="sound-btn" onclick="playSound('FAST_You_hit_me_I_hit_car_with_head')">You Hit Me I Hit Car With Head</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="section-FYB">
+    <div class="section-content">
+      <h2>FYB</h2>
+      <div class="button-grid">
+        <button class="sound-btn" onclick="playSound('FYB_Bastard_bitch')">Bastard Bitch</button>
+        <button class="sound-btn" onclick="playSound('FYB_Benchod_bloody')">Benchod Bloody</button>
+        <button class="sound-btn" onclick="playSound('FYB_Benchod_you')">Benchod You</button>
+        <button class="sound-btn" onclick="playSound('FYB_Bloody_fuck_you_bloody')">Bloody Fuck You Bloody</button>
+        <button class="sound-btn" onclick="playSound('FYB_Bloody_no')">Bloody No</button>
+        <button class="sound-btn" onclick="playSound('FYB_Hill')">Hill</button>
+        <button class="sound-btn" onclick="playSound('FYB_Running_like_lady')">Running Like Lady</button>
+        <button class="sound-btn" onclick="playSound('FYB_Why_sauting')">Why Sauting</button>
+        <button class="sound-btn" onclick="playSound('FYB_WTF_man')">WTF Man</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="section-MHR">
+    <div class="section-content">
+      <h2>MHR</h2>
+      <div class="button-grid">
+        <button class="sound-btn" onclick="playSound('MHR_Air_Horn')">Air Horn</button>
+        <button class="sound-btn" onclick="playSound('MHR_Matt_Hood_Radio')">Matt Hood Radio</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="section-Smile">
+    <div class="section-content">
+      <h2>Smile</h2>
+      <div class="button-grid">
+        <button class="sound-btn" onclick="playSound('Smile_Do_the_fackin_mile')">Do The Fackin Mile</button>
+        <button class="sound-btn" onclick="playSound('Smile_Ecstasy')">Ecstasy</button>
+        <button class="sound-btn" onclick="playSound('Smile_erm')">Erm</button>
+        <button class="sound-btn" onclick="playSound('Smile_Erm2')">Erm 2</button>
+        <button class="sound-btn" onclick="playSound('Smile_Erm3')">Erm 3</button>
+        <button class="sound-btn" onclick="playSound('Smile_Erm4')">Erm 4</button>
+        <button class="sound-btn" onclick="playSound('Smile_Fook_the_tile')">Fook The Tile</button>
+        <button class="sound-btn" onclick="playSound('Smile_I\'m_the_fookin_man')">I'm The Fookin Man</button>
+        <button class="sound-btn" onclick="playSound('Smile_Im_the_main_man')">Im The Main Man</button>
+        <button class="sound-btn" onclick="playSound('Smile_It\'s_fucking_me')">It's Fucking Me</button>
+        <button class="sound-btn" onclick="playSound('Smile_Keep_going_man')">Keep Going Man</button>
+        <button class="sound-btn" onclick="playSound('Smile_Safe_to_be')">Safe To Be</button>
+        <button class="sound-btn" onclick="playSound('Smile_selecta_directa_injecta')">Selecta Directa Injecta</button>
+        <button class="sound-btn" onclick="playSound('Smile_Supplying_for_a_while')">Supplying For A While</button>
+        <button class="sound-btn" onclick="playSound('Smile_YEAH_MAN')">YEAH MAN</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentAudio = null;
+
+    function playSound(filename) {
+      // Stops the current playing audio before triggering a new one
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+
+      // Update file extension (.mp3 or .wav) here if needed
+      currentAudio = new Audio(filename + '.mp3');
+      currentAudio.play().catch(err => {
+        console.error("Error playing audio file:", filename, err);
+      });
+    }
+  </script>
+
+</body>
+</html>
