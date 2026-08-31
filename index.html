@@ -37,7 +37,7 @@
       box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
     }
 
-    /* Dark overlay over background images to keep buttons readable */
+    /* Dark overlay over background images for contrast */
     .section::before {
       content: '';
       position: absolute;
@@ -51,13 +51,13 @@
       z-index: 2;
     }
 
-    /* Assign background image files based on section ID */
-    #section-BBMO { background-image: url('BBMO_img.jpg'); }
-    #section-DO { background-image: url('DO_img.jpg'); }
-    #section-FAST { background-image: url('FAST_img.jpg'); }
-    #section-FYB { background-image: url('FYB_img.jpg'); }
-    #section-MHR { background-image: url('MHR_img.jpg'); }
-    #section-Smile { background-image: url('Smile_img.jpg'); }
+    /* Updated background image extensions to .jpeg */
+    #section-BBMO { background-image: url('BBMO_img.jpeg'); }
+    #section-DO { background-image: url('DO_img.jpeg'); }
+    #section-FAST { background-image: url('FAST_img.jpeg'); }
+    #section-FYB { background-image: url('FYB_img.jpeg'); }
+    #section-MHR { background-image: url('MHR_img.jpeg'); }
+    #section-Smile { background-image: url('Smile_img.jpeg'); }
 
     .section h2 {
       margin-top: 0;
@@ -96,7 +96,7 @@
       filter: brightness(0.9);
     }
 
-    /* Distinct Color Schemes per Section */
+    /* Section Color Themes */
     #section-BBMO .sound-btn { background-color: #e63946; }
     #section-DO .sound-btn { background-color: #3a86ef; }
     #section-FAST .sound-btn { background-color: #ff0054; }
@@ -218,13 +218,11 @@
     let currentAudio = null;
 
     function playSound(filename) {
-      // Stops the current playing audio before triggering a new one
       if (currentAudio) {
         currentAudio.pause();
         currentAudio.currentTime = 0;
       }
 
-      // Update file extension (.mp3 or .wav) here if needed
       currentAudio = new Audio(filename + '.mp3');
       currentAudio.play().catch(err => {
         console.error("Error playing audio file:", filename, err);
